@@ -128,3 +128,41 @@ CREATE TABLE IF NOT EXISTS avaliacao_produto (
 
 -- FIM DO SCRIPT DDL: 8 tabelas criadas.
 -- Execute este arquivo antes do script-dml.sql.
+
+
+-- =====================================================
+-- ETAPA 1: MANUTENCAO EVOLUTIVA DA ESTRUTURA
+-- =====================================================
+
+USE sistema_ecommerce;
+
+-- ALTERACAO 1: TABELA CLIENTE
+-- Regra de negocio:
+-- A loja precisa identificar clientes ativos, inativos
+-- ou que necessitam de revisao cadastral.
+
+ALTER TABLE cliente
+ADD COLUMN status_cadastro VARCHAR(20)
+NOT NULL DEFAULT 'Ativo',
+ADD CONSTRAINT chk_cliente_status
+CHECK (status_cadastro IN ('Ativo', 'Inativo', 'Em revisao'));
+
+
+-- ALTERACAO 2: TABELA PRODUTO
+-- Regra de negocio:
+-- A loja precisa registrar a data da ultima atualizacao
+-- das informacoes de cada produto.
+
+ALTER TABLE produto
+ADD COLUMN data_ultima_atualizacao DATETIME NULL;
+
+
+-- ALTERACAO 3: AMPLIACAO DO NOME DO PRODUTO
+-- Regra de negocio:
+-- Permitir nomes maiores para os produtos cadastrados,
+-- facilitando a identificacao no catalogo da loja.
+
+ALTER TABLE produto
+MODIFY COLUMN nome VARCHAR(150) NOT NULL;
+
+-- FIM DA ETAPA 1.
