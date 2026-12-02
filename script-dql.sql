@@ -19,7 +19,6 @@ FROM cliente
 WHERE cpf = '11111111111';
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 
 -- INVESTIGACAO 2: Cliente 2.
@@ -28,7 +27,6 @@ FROM cliente
 WHERE cpf = '22222222222';
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 
 -- INVESTIGACAO 3: Cliente 3.
@@ -37,7 +35,6 @@ FROM cliente
 WHERE cpf = '33333333333';
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 
 -- INVESTIGACAO 4: Produto 1.
@@ -47,7 +44,6 @@ FROM produto
 WHERE id_produto = 1;
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 
 -- INVESTIGACAO 5: Produto 2.
@@ -57,7 +53,6 @@ FROM produto
 WHERE id_produto = 2;
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 
 -- INVESTIGACAO 6: Produto 3.
@@ -67,7 +62,6 @@ FROM produto
 WHERE id_produto = 3;
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 
 -- INVESTIGACAO 7: Pedido 4.
@@ -76,7 +70,6 @@ FROM pedido
 WHERE id_pedido = 4;
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 
 -- INVESTIGACAO 8: Pedido 5.
@@ -85,7 +78,6 @@ FROM pedido
 WHERE id_pedido = 5;
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 
 -- =====================================================
@@ -98,7 +90,6 @@ FROM pedido
 WHERE id_pedido = 5;
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 
 -- INVESTIGACAO 2: Itens vinculados ao pedido 5.
@@ -107,7 +98,6 @@ FROM item_pedido
 WHERE id_pedido = 5;
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 
 -- INVESTIGACAO 3: Pagamento vinculado ao pedido 5.
@@ -116,8 +106,6 @@ FROM pagamento
 WHERE id_pedido = 5;
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
-
 
 -- INVESTIGACAO 4: Conferencia conjunta das dependencias.
 SELECT
@@ -135,7 +123,6 @@ LEFT JOIN pagamento pg
 WHERE p.id_pedido = 5;
 
 -- Resultado encontrado:
--- PREENCHER COM O RESULTADO REAL DO MYSQL.
 
 -- ORDEM SEGURA DE EXCLUSAO:
 -- 1. item_pedido
@@ -175,7 +162,6 @@ ORDER BY
     p.valor_total DESC;
 
 -- Resultado do relatorio:
--- PREENCHER COM O RESULTADO TABULAR REAL DO MYSQL.
 
 
 -- 3.2 RELATORIO DE OCIOSIDADE
@@ -197,8 +183,6 @@ WHERE p.id_pedido IS NULL
 ORDER BY c.nome ASC;
 
 -- Resultado do relatorio:
--- PREENCHER COM O RESULTADO TABULAR REAL DO MYSQL.
-
 
 -- 3.3 RELATORIO DE INDICADORES E AGRUPAMENTO
 -- Pergunta de negocio:
@@ -225,8 +209,6 @@ ORDER BY
     faturamento DESC;
 
 -- Resultado do relatorio:
--- PREENCHER COM O RESULTADO TABULAR REAL DO MYSQL.
-
 
 -- =====================================================
 -- FIM DO SCRIPT DQL
