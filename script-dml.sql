@@ -1,3 +1,4 @@
+
 -- PROJETO: Sistema de E-commerce
 -- ARQUIVO: script-dml.sql
 -- SGBD: MySQL 8.0+
@@ -82,14 +83,18 @@ INSERT INTO avaliacao_produto (id_avaliacao, cpf, id_produto, nota, comentario, 
 -- CONFERENCIA: Cada tabela deve apresentar cinco registros.
 SELECT 'cliente' AS tabela, COUNT(*) AS quantidade FROM cliente
 UNION ALL SELECT 'categoria', COUNT(*) FROM categoria
+UNION ALL SELECT 'produto', COUNT(*) FROM produto
+UNION ALL SELECT 'endereco', COUNT(*) FROM endereco
+UNION ALL SELECT 'pedido', COUNT(*) FROM pedido
+UNION ALL SELECT 'pagamento', COUNT(*) FROM pagamento
+UNION ALL SELECT 'item_pedido', COUNT(*) FROM item_pedido
+UNION ALL SELECT 'avaliacao_produto', COUNT(*) FROM avaliacao_produto;
 
-  
 -- =====================================================
 -- ETAPA 2: SANEAMENTO DE DADOS
 -- =====================================================
 
 USE sistema_ecommerce;
-
 
 -- PARTE A: ATUALIZACAO DE 8 REGISTROS
 
@@ -110,7 +115,6 @@ UPDATE cliente
 SET status_cadastro = 'Em revisao'
 WHERE cpf = '33333333333';
 
-
 -- UPDATE 4: Atualizacao do produto 1.
 UPDATE produto
 SET data_ultima_atualizacao = '2026-12-01 09:00:00'
@@ -126,7 +130,6 @@ UPDATE produto
 SET data_ultima_atualizacao = '2026-12-01 09:00:00'
 WHERE id_produto = 3;
 
-
 -- UPDATE 7: Avanco operacional do pedido 4.
 UPDATE pedido
 SET status = 'Enviado'
@@ -137,7 +140,6 @@ WHERE id_pedido = 4;
 UPDATE pedido
 SET status = 'Cancelado'
 WHERE id_pedido = 5;
-
 
 -- PARTE B: EXCLUSAO SEGURA DE 3 REGISTROS
 
@@ -163,12 +165,4 @@ DELETE FROM pedido
 WHERE id_pedido = 5;
 
 -- FIM DA ETAPA 2.
-
-UNION ALL SELECT 'produto', COUNT(*) FROM produto
-UNION ALL SELECT 'endereco', COUNT(*) FROM endereco
-UNION ALL SELECT 'pedido', COUNT(*) FROM pedido
-UNION ALL SELECT 'pagamento', COUNT(*) FROM pagamento
-UNION ALL SELECT 'item_pedido', COUNT(*) FROM item_pedido
-UNION ALL SELECT 'avaliacao_produto', COUNT(*) FROM avaliacao_produto;
-
 -- FIM DO SCRIPT DML.
