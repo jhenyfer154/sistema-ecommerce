@@ -82,6 +82,88 @@ INSERT INTO avaliacao_produto (id_avaliacao, cpf, id_produto, nota, comentario, 
 -- CONFERENCIA: Cada tabela deve apresentar cinco registros.
 SELECT 'cliente' AS tabela, COUNT(*) AS quantidade FROM cliente
 UNION ALL SELECT 'categoria', COUNT(*) FROM categoria
+
+  
+-- =====================================================
+-- ETAPA 2: SANEAMENTO DE DADOS
+-- =====================================================
+
+USE sistema_ecommerce;
+
+
+-- PARTE A: ATUALIZACAO DE 8 REGISTROS
+
+-- CENARIO X - AUDITORIA E ATUALIZACAO CADASTRAL/OPERACIONAL
+
+-- UPDATE 1: Cliente em revisao cadastral.
+UPDATE cliente
+SET status_cadastro = 'Em revisao'
+WHERE cpf = '11111111111';
+
+-- UPDATE 2: Cliente em revisao cadastral.
+UPDATE cliente
+SET status_cadastro = 'Em revisao'
+WHERE cpf = '22222222222';
+
+-- UPDATE 3: Cliente em revisao cadastral.
+UPDATE cliente
+SET status_cadastro = 'Em revisao'
+WHERE cpf = '33333333333';
+
+
+-- UPDATE 4: Atualizacao do produto 1.
+UPDATE produto
+SET data_ultima_atualizacao = '2026-12-01 09:00:00'
+WHERE id_produto = 1;
+
+-- UPDATE 5: Atualizacao do produto 2.
+UPDATE produto
+SET data_ultima_atualizacao = '2026-12-01 09:00:00'
+WHERE id_produto = 2;
+
+-- UPDATE 6: Atualizacao do produto 3.
+UPDATE produto
+SET data_ultima_atualizacao = '2026-12-01 09:00:00'
+WHERE id_produto = 3;
+
+
+-- UPDATE 7: Avanco operacional do pedido 4.
+UPDATE pedido
+SET status = 'Enviado'
+WHERE id_pedido = 4;
+
+-- UPDATE 8: Cancelamento do pedido 5.
+-- O pedido sera posteriormente expurgado da base.
+UPDATE pedido
+SET status = 'Cancelado'
+WHERE id_pedido = 5;
+
+
+-- PARTE B: EXCLUSAO SEGURA DE 3 REGISTROS
+
+-- CENARIO Y - EXPURGO DE REGISTROS INVALIDOS
+-- O pedido 5 foi identificado como operacao abandonada.
+-- Existem dois registros dependentes:
+-- pagamento 5 e item_pedido 5.
+-- A ordem de exclusao deve ser:
+-- 1. item_pedido
+-- 2. pagamento
+-- 3. pedido
+
+-- DELETE 1: Exclusao do item vinculado ao pedido.
+DELETE FROM item_pedido
+WHERE id_item = 5;
+
+-- DELETE 2: Exclusao do pagamento vinculado ao pedido.
+DELETE FROM pagamento
+WHERE id_pagamento = 5;
+
+-- DELETE 3: Exclusao do pedido cancelado.
+DELETE FROM pedido
+WHERE id_pedido = 5;
+
+-- FIM DA ETAPA 2.
+
 UNION ALL SELECT 'produto', COUNT(*) FROM produto
 UNION ALL SELECT 'endereco', COUNT(*) FROM endereco
 UNION ALL SELECT 'pedido', COUNT(*) FROM pedido
