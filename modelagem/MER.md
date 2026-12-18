@@ -153,4 +153,64 @@ O atributo *subtotal* de ItemPedido é um atributo derivado, pois pode ser obtid
 
 O diagrama abaixo representa visualmente as entidades e seus principais relacionamentos.
 
-![Diagrama Entidade e Relacionamento](Diagrama%20sem%20nome.drawio.png)
+```mermaid
+erDiagram
+    CLIENTE ||--o{ ENDERECO : possui
+    CLIENTE ||--o{ PEDIDO : realiza
+    CLIENTE ||--o{ AVALIACAO_PRODUTO : faz
+    CATEGORIA ||--o{ PRODUTO : possui
+    PRODUTO ||--o{ ITEM_PEDIDO : compoe
+    PRODUTO ||--o{ AVALIACAO_PRODUTO : recebe
+    ENDERECO ||--o{ PEDIDO : utilizado_em
+    PEDIDO ||--o{ ITEM_PEDIDO : contem
+    PEDIDO ||--|| PAGAMENTO : possui
+
+    CLIENTE {
+        char cpf PK
+        varchar nome
+        varchar email
+        varchar telefone
+    }
+    CATEGORIA {
+        int id_categoria PK
+        varchar nome
+        varchar descricao
+    }
+    PRODUTO {
+        int id_produto PK
+        int id_categoria FK
+        varchar nome
+        decimal preco
+        int estoque
+    }
+    ENDERECO {
+        int id_endereco PK
+        char cpf FK
+        varchar rua
+        varchar cidade
+    }
+    PEDIDO {
+        int id_pedido PK
+        char cpf FK
+        int id_endereco FK
+        decimal valor_total
+    }
+    PAGAMENTO {
+        int id_pagamento PK
+        int id_pedido FK
+        decimal valor
+        varchar status
+    }
+    ITEM_PEDIDO {
+        int id_item PK
+        int id_pedido FK
+        int id_produto FK
+        int quantidade
+    }
+    AVALIACAO_PRODUTO {
+        int id_avaliacao PK
+        char cpf FK
+        int id_produto FK
+        int nota
+    }
+```
